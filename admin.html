@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Menu - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="admin.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Admin Panel</h1>
+        <p>Restoran menyusunun idarə edilməsi</p>
+    </header>
+
+    <main class="container">
+
+        <section class="menu-section">
+            <h2>Yeni yemək əlavə et</h2>
+
+            <form id="foodForm">
+                <input type="text" id="name" placeholder="Yeməyin adı" required>
+
+                <textarea id="description" placeholder="Yeməyin təsviri"></textarea>
+
+                <input type="number" id="price" placeholder="Qiymət (GEL)" min="0.01" step="0.01" required>
+
+                <input type="text" id="category" placeholder="Kateqoriya" required>
+
+                <label for="foodImage">Yeməyin şəkli</label>
+<input
+    type="file" id="foodImage"accept="image/png,image/jpeg,image/webp">
+
+                <button type="submit">Yeməyi əlavə et</button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="menu-section">
+            <h2>Menyudakı yeməklər</h2>
+            <div id="foodList"></div>
+        </section>
+
+    </main>
+
+</body>
+</html>
