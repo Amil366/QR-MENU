@@ -4,44 +4,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Menu - Admin Panel</title>
+
+    <title>QR Menu | Admin Panel</title>
+
     <link rel="stylesheet" href="style.css">
     <script type="module" src="admin.js"></script>
 </head>
+
 <body>
 
     <header class="header">
-        <h1>Admin Panel</h1>
-        <p>Restoran menyusunun idarə edilməsi</p>
+        <h1>QR MENU</h1>
+        <p>RESTAURANT MANAGEMENT</p>
+
+        <button
+            type="button"
+            id="logoutButton"
+            style="
+                margin-top: 22px;
+                padding: 11px 25px;
+                border: 1px solid #c9a96e;
+                border-radius: 8px;
+                background: transparent;
+                color: #e5cc9b;
+                cursor: pointer;
+            "
+        >
+            Hesabdan çıxış
+        </button>
     </header>
 
     <main class="container">
 
         <section class="menu-section">
+
             <h2>Yeni yemək əlavə et</h2>
 
             <form id="foodForm">
-                <input type="text" id="name" placeholder="Yeməyin adı" required>
 
-                <textarea id="description" placeholder="Yeməyin təsviri"></textarea>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Yeməyin adı"
+                    required
+                >
 
-                <input type="number" id="price" placeholder="Qiymət (GEL)" min="0.01" step="0.01" required>
+                <textarea
+                    id="description"
+                    placeholder="Yeməyin təsviri"
+                ></textarea>
 
-                <input type="text" id="category" placeholder="Kateqoriya" required>
+                <input
+                    type="number"
+                    id="price"
+                    placeholder="Qiymət (GEL)"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
 
-                <label for="foodImage">Yeməyin şəkli</label>
-<input
-    type="file" id="foodImage"accept="image/png,image/jpeg,image/webp">
+                <input
+                    type="text"
+                    id="category"
+                    placeholder="Kateqoriya"
+                    required
+                >
 
-                <button type="submit">Yeməyi əlavə et</button>
+                <label for="foodImage">
+                    Yeməyin şəkli
+                </label>
+
+                <input
+                    type="file"
+                    id="foodImage"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+                <button type="submit">
+                    Yeməyi əlavə et
+                </button>
+
             </form>
 
-            <p id="message"></p>
+            <p id="message" role="status"></p>
+
         </section>
 
         <section class="menu-section">
+
             <h2>Menyudakı yeməklər</h2>
+
             <div id="foodList"></div>
+
         </section>
 
     </main>

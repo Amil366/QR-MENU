@@ -4,40 +4,64 @@ import { supabase } from "./supabase.js";
 const loginForm = document.getElementById("loginForm");
 const message = document.getElementById("message");
 
-// Səhifə açılanda əvvəlki giriş yoxlanılır
+const submitButton = loginForm.querySelector(
+    'button[type="submit"]'
+);
+
+// Əvvəlki sessiyanı yoxla
 async function checkSession() {
-    const { data } = await supabase.auth.getSession();
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+        console.error("Session xətası:", error);
+        return;
+    }
 
     if (data.session) {
-        window.location.href = "admin.html";
+        window.location.replace("admin.html");
     }
 }
 
 checkSession();
 
-// Admin giriş formu
+// Login formu
 loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const email = document.getElementById("email").value;
+    const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
-    message.textContent = "Giriş yoxlanılır...";
-
-    const { data, error } = await supabase.auth.signInWithPassword({
-        email: email,
-        password: password
-    });
-{
-    if (error) {
-    console.error("SUPABASE LOGIN ERROR:", error);
-    message.textContent = error.message;
-    return;
-}
+    if (!email || !password) {
+        message.textContent = "Email və şifrə daxil et.";
+        return;
     }
 
-    if (data.session) {
-        message.textContent = "Giriş uğurludur!";
-        window.location.href = "admin.html";
+    submitButton.disabled = true;
+    message.textContent = "Giriş yoxlanılır...";
+
+    try {
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) {
+            console.error("LOGIN ERROR:", error);
+            message.textContent = "Email və ya şifrə yanlışdır.";
+            return;
+        }
+
+        if (data.session) {
+            message.textContent = "Giriş uğurludur!";
+
+            window.location.replace("admin.html");
+        }
+
+    } catch (error) {
+        console.error("Gözlənilməz xəta:", error);
+        message.textContent = "Xəta baş verdi. Yenidən yoxla.";
+
+    } finally {
+        submitButton.disabled = false;
     }
 });
