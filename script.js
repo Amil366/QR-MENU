@@ -7,7 +7,6 @@ const categories = document.getElementById("categories");
 let foods = [];
 let selectedCategory = "Hamısı";
 
-// Supabase-dən yeməkləri gətir
 async function loadFoods() {
     menu.textContent = "Menyu yüklənir...";
 
@@ -24,12 +23,10 @@ async function loadFoods() {
     }
 
     foods = data || [];
-
     displayCategories();
     displayFoods();
 }
 
-// Kateqoriyaları yarat
 function displayCategories() {
     categories.innerHTML = "";
 
@@ -50,7 +47,6 @@ function displayCategories() {
 
         button.addEventListener("click", function() {
             selectedCategory = category;
-
             displayCategories();
             displayFoods();
         });
@@ -59,7 +55,6 @@ function displayCategories() {
     });
 }
 
-// Yeməkləri göstər
 function displayFoods() {
     menu.innerHTML = "";
 
@@ -76,15 +71,12 @@ function displayFoods() {
         const card = document.createElement("article");
         card.className = "food-card";
 
-        // Yemək şəkli
         if (food.image_url) {
             const image = document.createElement("img");
-
             image.src = food.image_url;
             image.alt = food.name;
             image.className = "food-image";
             image.loading = "lazy";
-
             card.appendChild(image);
         }
 
@@ -103,5 +95,4 @@ function displayFoods() {
     });
 }
 
-// Başlat
 loadFoods();
