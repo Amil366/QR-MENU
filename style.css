@@ -322,3 +322,45 @@ body {
         padding: 20px;
     }
 }
+
+
+/* ADMIN ACTION BUTTONS */
+
+.admin-edit-btn,
+.admin-delete-btn {
+    padding: 10px 18px;
+    margin: 10px 6px 5px 0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Redaktə et */
+.admin-edit-btn {
+    background: #c9a96e;
+    color: #17130d;
+    border: 1px solid #c9a96e;
+}
+
+.admin-edit-btn:hover {
+    background: #e5cc9b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(201, 169, 110, 0.25);
+}
+
+/* Sil */
+.admin-delete-btn {
+    background: transparent;
+    color: #ff7777;
+    border: 1px solid #a94444;
+}
+
+.admin-delete-btn:hover {
+    background: #a94444;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(169, 68, 68, 0.2);
+}
