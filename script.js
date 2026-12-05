@@ -5,10 +5,32 @@ const menu = document.getElementById("menu");
 const categories = document.getElementById("categories");
 
 let foods = [];
+let categoryNames = [];
 let selectedCategory = "Hamısı";
 
+// Kateqoriyaları Supabase-dən yüklə
+async function loadCategories() {
+    const { data, error } = await supabase
+        .from("categories")
+        .select("name")
+        .order("name", { ascending: true });
+
+    if (error) {
+        console.error("Kateqoriya yükləmə xətası:", error);
+        return false;
+    }
+
+    categoryNames = (data || []).map(item => item.name);
+
+    return true;
+}
+
+// Yeməkləri Supabase-dən yüklə
 async function loadFoods() {
     menu.textContent = "Menyu yüklənir...";
+
+    // Əvvəl kateqoriyaları yükləyirik
+    await loadCategories();
 
     const { data, error } = await supabase
         .from("foods")
@@ -23,16 +45,18 @@ async function loadFoods() {
     }
 
     foods = data || [];
+
     displayCategories();
     displayFoods();
 }
 
+// Kateqoriyaları menyuda göstər
 function displayCategories() {
     categories.innerHTML = "";
 
     const categoryList = [
         "Hamısı",
-        ...new Set(foods.map(food => food.category).filter(Boolean))
+        ...categoryNames
     ];
 
     categoryList.forEach(category => {
@@ -47,6 +71,7 @@ function displayCategories() {
 
         button.addEventListener("click", function() {
             selectedCategory = category;
+
             displayCategories();
             displayFoods();
         });
@@ -55,6 +80,7 @@ function displayCategories() {
     });
 }
 
+// Yeməkləri göstər
 function displayFoods() {
     menu.innerHTML = "";
 
@@ -63,7 +89,7 @@ function displayFoods() {
         : foods.filter(food => food.category === selectedCategory);
 
     if (filteredFoods.length === 0) {
-        menu.textContent = "Bu kateqoriyada yemək yoxdur.";
+        menu.textContent = "Bu kateqoriyada hələ yemək yoxdur.";
         return;
     }
 
@@ -73,10 +99,12 @@ function displayFoods() {
 
         if (food.image_url) {
             const image = document.createElement("img");
+
             image.src = food.image_url;
             image.alt = food.name;
             image.className = "food-image";
             image.loading = "lazy";
+
             card.appendChild(image);
         }
 
@@ -95,4 +123,5 @@ function displayFoods() {
     });
 }
 
+// Sayt açıldıqda menyunu yüklə
 loadFoods();

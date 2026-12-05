@@ -4,109 +4,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>ELIT | Admin Panel</title>
-
     <link rel="stylesheet" href="style.css">
     <script type="module" src="admin.js"></script>
 </head>
 
-<body>
+<body class="admin-page">
 
-    <header class="header">
-        <h1>ELIT</h1>
-        <p>RESTAURANT MANAGEMENT</p>
+    <header class="admin-header">
+        <div>
+            <span class="admin-eyebrow">RESTAURANT MANAGEMENT</span>
+            <h1>ELIT</h1>
+            <p>İdarəetmə paneli</p>
+        </div>
 
-        <button type="button" id="logoutButton">
+        <button type="button" id="logoutButton" class="logout-btn">
             Hesabdan çıxış
         </button>
     </header>
 
-    <main class="container">
+    <main class="admin-container">
 
-        <!-- Kateqoriyaların idarə olunması -->
-        <section class="menu-section">
-            <h2>Kateqoriyaların idarə olunması</h2>
+        <section class="admin-welcome">
+            <span class="section-label">ELIT CONTROL CENTER</span>
+            <h2>Restoranınızı idarə edin</h2>
+            <p>Kateqoriyaları və menyudakı yeməkləri buradan idarə edə bilərsiniz.</p>
+        </section>
 
-            <form id="categoryForm">
+        <section class="admin-panel-card">
+            <div class="admin-section-heading">
+                <div>
+                    <span class="admin-number">01 / CATEGORIES</span>
+                    <h2>Kateqoriyalar</h2>
+                    <p>Menyunun bölmələrini yaradın və idarə edin.</p>
+                </div>
+                <span class="admin-section-icon">✦</span>
+            </div>
+
+            <form id="categoryForm" class="category-form">
                 <input
                     type="text"
                     id="categoryName"
-                    placeholder="Yeni kateqoriyanın adı"
+                    placeholder="Məsələn: İsti yeməklər"
                     required
                     maxlength="50"
                 >
-
-                <button type="submit">
-                    Kateqoriya əlavə et
-                </button>
+                <button type="submit">+ Əlavə et</button>
             </form>
 
-            <div id="categoryList"></div>
+            <div class="category-list-heading">
+                <span>Yaradılmış kateqoriyalar</span>
+            </div>
+
+            <div id="categoryList" class="category-admin-list"></div>
         </section>
 
-        <!-- Yeni yemək əlavə et -->
-        <section class="menu-section">
+        <section class="admin-panel-card">
+            <div class="admin-section-heading">
+                <div>
+                    <span class="admin-number">02 / MENU ITEM</span>
+                    <h2>Yeni yemək əlavə et</h2>
+                    <p>Yeməyin məlumatlarını doldurun.</p>
+                </div>
+                <span class="admin-section-icon">✦</span>
+            </div>
 
-            <h2>Yeni yemək əlavə et</h2>
+            <form id="foodForm" class="admin-food-form">
 
-            <form id="foodForm">
+                <label for="name">Yeməyin adı</label>
+                <input type="text" id="name" placeholder="Məsələn: Chicken Burger" required>
 
-                <input
-                    type="text"
-                    id="name"
-                    placeholder="Yeməyin adı"
-                    required
-                >
+                <label for="description">Təsvir</label>
+                <textarea id="description" placeholder="Yeməyin tərkibi və təsviri"></textarea>
 
-                <textarea
-                    id="description"
-                    placeholder="Yeməyin təsviri"
-                ></textarea>
+                <div class="admin-form-row">
+                    <div>
+                        <label for="price">Qiymət (GEL)</label>
+                        <input type="number" id="price" placeholder="15.00" min="0.01" step="0.01" required>
+                    </div>
 
-                <input
-                    type="number"
-                    id="price"
-                    placeholder="Qiymət (GEL)"
-                    min="0.01"
-                    step="0.01"
-                    required
-                >
+                    <div>
+                        <label for="category">Kateqoriya</label>
+                        <select id="category" required>
+                            <option value="">Kateqoriya seç</option>
+                        </select>
+                    </div>
+                </div>
 
-                <select id="category" required>
-                    <option value="">Kateqoriya seç</option>
-                </select>
+                <label for="foodImage">Yeməyin şəkli</label>
+                <input type="file" id="foodImage" accept="image/png,image/jpeg,image/webp">
 
-                <label for="foodImage">
-                    Yeməyin şəkli
-                </label>
-
-                <input
-                    type="file"
-                    id="foodImage"
-                    accept="image/png,image/jpeg,image/webp"
-                >
-
-                <button type="submit">
-                    Yeməyi əlavə et
-                </button>
-
+                <button type="submit" class="admin-primary-btn">Yeməyi əlavə et</button>
             </form>
 
-            <p id="message" role="status"></p>
-
+            <p id="message" role="status" class="admin-message"></p>
         </section>
 
-        <!-- Mövcud yeməklər -->
-        <section class="menu-section">
+        <section class="admin-panel-card">
+            <div class="admin-section-heading">
+                <div>
+                    <span class="admin-number">03 / MENU MANAGEMENT</span>
+                    <h2>Menyudakı yeməklər</h2>
+                    <p>Əlavə etdiyiniz yeməkləri redaktə və ya silə bilərsiniz.</p>
+                </div>
+                <span class="admin-section-icon">✦</span>
+            </div>
 
-            <h2>Menyudakı yeməklər</h2>
-
-            <div id="foodList"></div>
-
+            <div id="foodList" class="admin-food-list"></div>
         </section>
 
     </main>
+
+    <footer class="admin-footer">
+        <span>ELIT</span>
+        <p>RESTAURANT MANAGEMENT SYSTEM</p>
+    </footer>
 
 </body>
 </html>
