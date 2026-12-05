@@ -1,16 +1,31 @@
 
+/* =========================================
+   ELIT PREMIUM DESIGN SYSTEM
+   Müştəri menyusu + Admin paneli + Login
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
 :root {
     --bg: #10100f;
-    --surface: #1b1a18;
-    --surface-light: #24221f;
+    --bg-soft: #171613;
+    --surface: #1c1a17;
+    --surface-light: #24211c;
     --gold: #c9a96e;
     --gold-light: #e5cc9b;
     --text: #f5f0e7;
-    --muted: #a6a097;
+    --muted: #aaa397;
+    --border: rgba(201, 169, 110, 0.2);
+    --danger: #c96c62;
+    --success: #8eaf83;
+    --radius: 16px;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
 }
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html {
@@ -18,405 +33,610 @@ html {
 }
 
 body {
-    margin: 0;
     background: var(--bg);
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
 }
 
-/* HEADER */
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+::selection {
+    background: var(--gold);
+    color: #111;
+}
+
+/* =========================================
+   1. CUSTOMER MENU
+========================================= */
 
 .header {
+    min-height: 490px;
     position: relative;
-    min-height: 570px;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
+    padding: 70px 20px;
     overflow: hidden;
 
     background:
         linear-gradient(
-            rgba(10, 10, 9, .55),
-            rgba(10, 10, 9, .88)
+            rgba(12, 11, 9, 0.55),
+            rgba(12, 11, 9, 0.92)
         ),
-        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800');
-
-    background-size: cover;
-    background-position: center;
-    border-bottom: 1px solid rgba(201, 169, 110, .35);
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85")
+        center 55% / cover no-repeat;
+    border-bottom: 1px solid var(--border);
 }
 
 .header-overlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-        ellipse at center,
-        transparent 10%,
-        rgba(0, 0, 0, .35) 100%
-    );
-    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 10%,
+            rgba(0, 0, 0, 0.48) 100%
+        );
 }
 
 .brand {
     position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.brand-line {
-    width: 65px;
-    height: 1px;
-    background: var(--gold);
-    margin-bottom: 22px;
+    z-index: 2;
+    max-width: 850px;
+    width: 100%;
 }
 
 .brand-subtitle {
-    margin: 0 0 5px;
     color: var(--gold-light);
     font-size: 11px;
-    letter-spacing: 7px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
 }
 
 .brand h1 {
-    margin: 0;
-    color: var(--gold-light);
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(85px, 15vw, 145px);
+    font-size: clamp(76px, 13vw, 145px);
+    line-height: 0.95;
     font-weight: 500;
-    line-height: 1;
-    letter-spacing: 12px;
-    padding-left: 12px;
+    letter-spacing: 9px;
+    color: var(--gold-light);
+    text-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
 }
 
 .brand-description {
-    margin-top: 12px;
-    color: #eee4d1;
-    font-size: 13px;
-    letter-spacing: 9px;
-    padding-left: 9px;
-}
-
-.bottom-line {
-    margin-top: 25px;
-    margin-bottom: 0;
+    color: #e2d9c9;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-top: 22px;
+    text-transform: uppercase;
 }
 
 .header-message {
-    position: relative;
-    z-index: 1;
-    margin-top: 28px;
-    color: #e0d8ca;
+    color: #e9dfd0;
     font-family: 'Cormorant Garamond', serif;
     font-size: 23px;
-    letter-spacing: 1px;
+    margin-top: 35px;
 }
 
 .scroll-indicator {
     position: absolute;
-    bottom: 25px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    color: var(--gold-light);
-    font-size: 9px;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 11px;
     letter-spacing: 3px;
+    z-index: 2;
+    text-transform: uppercase;
 }
 
-.scroll-arrow {
-    font-size: 20px;
-}
-
-/* MAIN CONTAINER */
+/* Main content */
 
 .container {
-    max-width: 1250px;
-    margin: auto;
-    padding: 55px 25px;
+    width: min(1180px, 91%);
+    margin: 0 auto;
+    padding: 65px 0 80px;
 }
 
-/* INTRO */
-
 .intro {
-    max-width: 650px;
-    margin: 0 auto 45px;
     text-align: center;
+    margin-bottom: 42px;
 }
 
 .section-label {
     color: var(--gold);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 4px;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
 }
 
-.intro h2 {
-    margin: 14px 0;
-    color: var(--gold-light);
+.menu-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.menu-heading h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 43px;
+    font-size: clamp(38px, 6vw, 55px);
     font-weight: 500;
+    color: var(--gold-light);
 }
 
-.intro p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-/* CATEGORIES */
+/* Categories */
 
 .categories {
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    padding: 15px 0 35px;
+    margin: 30px 0 45px;
 }
 
 .category-btn {
-    flex-shrink: 0;
-    padding: 12px 24px;
-    border: 1px solid #494239;
-    border-radius: 30px;
+    padding: 11px 23px;
+    color: var(--muted);
     background: transparent;
-    color: #d0c8bb;
-    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: 50px;
     font-size: 13px;
-    cursor: pointer;
-    transition: .25s ease;
+    transition: 0.25s ease;
 }
 
-.category-btn:hover,
+.category-btn:hover {
+    color: var(--gold-light);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
 .category-btn.active {
+    color: #17130c;
     background: var(--gold);
     border-color: var(--gold);
-    color: #17130d;
+    font-weight: 700;
 }
 
-/* MENU HEADING */
-
-.menu-heading {
-    margin: 20px 0 35px;
-    text-align: center;
-}
-
-.menu-heading h2 {
-    margin: 10px 0;
-    color: var(--gold-light);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 45px;
-    font-weight: 500;
-}
-
-.heading-decoration {
-    display: block;
-    width: 55px;
-    height: 1px;
-    margin: 15px auto;
-    background: var(--gold);
-}
-
-/* FOOD GRID */
+/* Food grid */
 
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
+    gap: 28px;
+    align-items: stretch;
 }
 
-.food-card {
+.menu-grid .food-card {
+    background: linear-gradient(
+        145deg,
+        #211f1a,
+        #171613
+    );
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     overflow: hidden;
     min-width: 0;
-    padding: 12px;
-    border: 1px solid #302c25;
-    border-radius: 13px;
-    background: var(--surface);
-    transition: transform .3s ease, border-color .3s ease;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-.food-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--gold);
+.menu-grid .food-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(201, 169, 110, 0.65);
 }
 
-.food-image {
-    display: block;
+.menu-grid .food-image {
     width: 100%;
-    height: 240px;
-    margin-bottom: 18px;
-    border-radius: 8px;
+    height: 245px;
     object-fit: cover;
+    background: var(--surface-light);
+    transition: transform 0.5s ease;
 }
 
-.food-card h3 {
-    margin: 0 0 10px;
-    color: var(--text);
+.menu-grid .food-card:hover .food-image {
+    transform: scale(1.035);
+}
+
+.menu-grid .food-card h3 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 26px;
+    color: var(--gold-light);
+    font-size: 27px;
     font-weight: 600;
+    padding: 19px 20px 4px;
 }
 
-.food-card p {
-    min-height: 42px;
-    margin: 0 0 17px;
+.menu-grid .food-card p {
     color: var(--muted);
     font-size: 13px;
-    line-height: 1.7;
+    padding: 0 20px;
+    min-height: 40px;
 }
 
-.price {
-    padding-top: 13px;
-    border-top: 1px solid #38332a;
-    color: var(--gold-light);
+.menu-grid .food-card .price {
+    color: var(--gold);
     font-size: 19px;
     font-weight: 700;
+    padding: 15px 20px 22px;
+    letter-spacing: 0.5px;
 }
 
-/* FOOTER */
+/* Footer */
 
 .footer {
-    margin-top: 50px;
-    padding: 40px 20px;
-    border-top: 1px solid #302c25;
+    border-top: 1px solid var(--border);
+    background: #0c0c0b;
+    padding: 35px 20px;
     text-align: center;
 }
 
 .footer-logo {
-    color: var(--gold-light);
     font-family: 'Cormorant Garamond', serif;
-    font-size: 43px;
-    letter-spacing: 7px;
-}
-
-.footer p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 10px;
+    font-size: 35px;
     letter-spacing: 5px;
-}
-
-.footer-line {
-    display: block;
-    width: 40px;
-    height: 1px;
-    margin: 22px auto;
-    background: var(--gold);
-}
-
-.footer small {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-/* ADMIN FORM */
-
-#foodForm {
-    max-width: 560px;
-    margin: 35px auto;
-    padding: 30px;
-    background: var(--surface);
-    border: 1px solid #393328;
-    border-radius: 18px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, .3);
-}
-
-#foodForm label {
-    display: block;
-    margin: 17px 0 8px;
-    color: var(--gold-light);
-    font-size: 14px;
-    font-weight: 600;
-}
-
-#foodForm input:not([type="submit"]),
-#foodForm select,
-#foodForm textarea {
-    display: block;
-    width: 100%;
-    min-height: 48px;
-    padding: 12px 15px;
-    border: 1px solid #494239;
-    border-radius: 9px;
-    outline: none;
-    background: #11110f;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 14px;
-}
-
-#foodForm textarea {
-    resize: vertical;
-}
-
-#foodForm input:focus,
-#foodForm select:focus,
-#foodForm textarea:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(201, 169, 110, .12);
-}
-
-#foodForm input[type="file"] {
-    padding: 7px;
-    cursor: pointer;
     color: var(--gold);
 }
 
-#foodForm input[type="file"]::file-selector-button {
-    height: 32px;
-    padding: 0 13px;
-    margin-right: 12px;
-    border: none;
-    border-radius: 6px;
-    background: var(--gold);
-    color: #17130d;
-    cursor: pointer;
+/* =========================================
+   2. ADMIN PANEL
+========================================= */
+
+.admin-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            ellipse at top,
+            #292319 0%,
+            #15130f 38%,
+            #10100f 75%
+        );
 }
 
-#foodForm button {
-    width: 100%;
-    min-height: 48px;
-    margin-top: 24px;
-    border: none;
-    border-radius: 9px;
+.admin-header {
+    min-height: 170px;
+    padding: 30px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(
+        120deg,
+        #211e18,
+        #15130f
+    );
+    border-bottom: 1px solid var(--border);
+}
+
+.admin-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    color: var(--gold-light);
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+.admin-header p {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.admin-header button,
+#logoutButton {
+    padding: 12px 23px;
+    background: transparent;
+    color: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    transition: 0.25s;
+}
+
+.admin-header button:hover,
+#logoutButton:hover {
     background: var(--gold);
-    color: #17130d;
-    font-size: 15px;
+    color: #15120c;
+}
+
+.admin-container {
+    width: min(1100px, 92%);
+    margin: 45px auto 70px;
+}
+
+.admin-welcome {
+    margin-bottom: 30px;
+}
+
+.admin-welcome h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 37px;
+    color: var(--gold-light);
+    font-weight: 500;
+}
+
+.admin-welcome p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Admin panels */
+
+.admin-panel-card {
+    background: linear-gradient(
+        145deg,
+        #211f1a,
+        #191714
+    );
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+}
+
+.admin-section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-light);
+    font-size: 29px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Category form */
+
+.category-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.category-form input {
+    flex: 1;
+    min-width: 0;
+}
+
+.category-form button {
+    padding: 12px 23px;
+    background: var(--gold);
+    color: #15120c;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
     font-weight: 700;
-    cursor: pointer;
-    transition: .2s;
+    transition: 0.25s;
 }
 
-#foodForm button:hover {
+.category-form button:hover {
     background: var(--gold-light);
 }
 
-#message {
-    color: var(--gold-light);
-    font-size: 13px;
+/* Category list */
+
+.category-admin-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
 }
 
-/* ADMIN ACTION BUTTONS */
+.category-admin-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 15px;
+    background: #151410;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.category-admin-item span {
+    color: var(--text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Admin form */
+
+.admin-food-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-food-form input,
+.admin-food-form textarea,
+.admin-food-form select,
+.category-form input {
+    width: 100%;
+    padding: 14px 15px;
+    color: var(--text);
+    background: #12110e;
+    border: 1px solid rgba(201, 169, 110, 0.25);
+    border-radius: 9px;
+    outline: none;
+    transition: 0.25s;
+}
+
+.admin-food-form textarea {
+    min-height: 110px;
+    resize: vertical;
+    grid-column: 1 / -1;
+}
+
+.admin-food-form input:focus,
+.admin-food-form textarea:focus,
+.admin-food-form select:focus,
+.category-form input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+}
+
+.admin-food-form input::placeholder,
+.admin-food-form textarea::placeholder,
+.category-form input::placeholder {
+    color: #827b6e;
+}
+
+.admin-food-form select {
+    cursor: pointer;
+}
+
+.admin-food-form select option {
+    background: #171613;
+    color: var(--text);
+}
+
+.admin-food-form input[type="file"] {
+    color: var(--muted);
+}
+
+.admin-food-form input[type="file"]::file-selector-button {
+    padding: 9px 13px;
+    margin-right: 12px;
+    background: var(--surface-light);
+    color: var(--gold-light);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Admin buttons */
+
+.admin-primary-btn {
+    padding: 14px 24px;
+    background: linear-gradient(
+        135deg,
+        var(--gold-light),
+        var(--gold)
+    );
+    color: #15120c;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.25s;
+    grid-column: 1 / -1;
+}
+
+.admin-primary-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.admin-primary-btn:disabled,
+.admin-delete-btn:disabled,
+.admin-edit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Cancel edit button created by JavaScript */
+
+#foodForm > button:not(.admin-primary-btn) {
+    padding: 13px 20px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid #777064;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+#foodForm > button:not(.admin-primary-btn):hover {
+    color: white;
+    border-color: white;
+}
+
+/* Admin messages */
+
+.admin-message,
+#message {
+    color: var(--gold-light);
+    font-size: 14px;
+    margin-top: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* Admin food list */
+
+.admin-food-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-food-list .food-card {
+    background: #171613;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 18px;
+    min-width: 0;
+    transition: 0.25s;
+}
+
+.admin-food-list .food-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.admin-food-list .food-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 15px;
+    background: var(--surface-light);
+}
+
+.admin-food-list .food-card h3 {
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.admin-food-list .food-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.admin-food-list .food-card p:nth-of-type(2) {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 16px;
+}
 
 .admin-edit-btn,
 .admin-delete-btn {
-    padding: 10px 18px;
-    margin: 10px 6px 5px 0;
-    border-radius: 8px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .25s ease;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 12px 7px 0 0;
+    transition: 0.2s;
 }
 
 .admin-edit-btn {
+    color: #17130c;
     background: var(--gold);
-    color: #17130d;
     border: 1px solid var(--gold);
 }
 
@@ -425,405 +645,254 @@ body {
 }
 
 .admin-delete-btn {
-    background: transparent;
-    color: #ff7777;
-    border: 1px solid #a94444;
+    color: #f0b0a8;
+    background: rgba(201, 108, 98, 0.1);
+    border: 1px solid rgba(201, 108, 98, 0.45);
 }
 
 .admin-delete-btn:hover {
-    background: #a94444;
+    background: var(--danger);
     color: white;
 }
 
-/* RESPONSIVE */
+.admin-footer {
+    padding: 25px;
+    text-align: center;
+    color: #827b6e;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+}
 
-@media (max-width: 800px) {
+/* =========================================
+   3. LOGIN PAGE
+========================================= */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+        radial-gradient(
+            ellipse at top,
+            #302719 0%,
+            #17140f 42%,
+            #0d0d0c 100%
+        );
+}
+
+.login-card {
+    width: min(430px, 100%);
+    padding: 45px 38px;
+    background: linear-gradient(
+        145deg,
+        #24211b,
+        #171613
+    );
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+.login-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 66px;
+    font-weight: 500;
+    letter-spacing: 7px;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+.login-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 31px;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.login-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    text-align: left;
+}
+
+.login-form label {
+    display: block;
+    color: var(--gold-light);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 14px;
+    background: #11100e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    outline: none;
+    transition: 0.2s;
+}
+
+.login-form input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+}
+
+.login-form input::placeholder {
+    color: #827b6e;
+}
+
+.password-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 75px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    color: var(--gold);
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.login-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background: linear-gradient(
+        135deg,
+        var(--gold-light),
+        var(--gold)
+    );
+    color: #17130c;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.login-button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.login-footer {
+    color: #827b6e;
+    font-size: 11px;
+    margin-top: 28px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   4. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
     .menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 15px;
+        gap: 20px;
     }
 
-    .food-image {
-        height: 180px;
+    .admin-food-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .container {
-        padding: 35px 15px;
+    .admin-header {
+        padding: 25px 5%;
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
     .header {
-        min-height: 490px;
-        padding: 50px 15px;
+        min-height: 390px;
+        padding: 55px 18px;
     }
 
     .brand h1 {
-        font-size: 95px;
-        letter-spacing: 7px;
-        padding-left: 7px;
+        font-size: 83px;
+        letter-spacing: 5px;
+    }
+
+    .brand-subtitle {
+        font-size: 10px;
+        letter-spacing: 4px;
     }
 
     .brand-description {
         font-size: 11px;
-        letter-spacing: 6px;
-        padding-left: 6px;
+        letter-spacing: 2px;
     }
 
     .header-message {
         font-size: 19px;
     }
 
-    .intro h2 {
-        font-size: 35px;
-    }
-
-    .intro p {
-        font-size: 12px;
+    .container {
+        width: 92%;
+        padding: 45px 0 55px;
     }
 
     .categories {
-        justify-content: flex-start;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
-        padding-bottom: 20px;
-    }
-
-    .categories::-webkit-scrollbar {
-        display: none;
+        gap: 8px;
+        margin: 23px 0 30px;
     }
 
     .category-btn {
-        padding: 10px 17px;
-    }
-
-    .menu-heading h2 {
-        font-size: 37px;
+        padding: 9px 15px;
+        font-size: 12px;
     }
 
     .menu-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
-    .food-card {
-        padding: 8px;
+    .menu-grid .food-image {
+        height: 230px;
     }
 
-    .food-image {
-        height: 125px;
-        margin-bottom: 12px;
+    .menu-grid .food-card h3 {
+        font-size: 25px;
     }
 
-    .food-card h3 {
-        font-size: 20px;
-    }
-
-    .food-card p {
-        min-height: 38px;
-        font-size: 11px;
-    }
-
-    .price {
-        font-size: 16px;
-    }
-
-    #foodForm {
-        margin: 20px 12px;
-        padding: 20px;
-    }
-}
-
-/* =========================================
-   ELIT ADMIN PANEL - PREMIUM DESIGN
-   Original customer menu CSS is preserved
-========================================= */
-
-.admin-page {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at top, #292319 0%, #15130f 48%, #10100f 100%);
-}
-
-.admin-page .admin-header {
-    min-height: 190px;
-    padding: 35px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(120deg, #211e18, #11100e);
-    border-bottom: 1px solid rgba(201,169,110,.3);
-}
-
-.admin-eyebrow,
-.admin-number {
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 3px;
-    font-weight: 700;
-}
-
-.admin-page .admin-header h1 {
-    color: var(--gold-light);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 58px;
-    font-weight: 500;
-    letter-spacing: 7px;
-}
-
-.logout-btn {
-    padding: 12px 24px;
-    color: var(--gold-light);
-    background: transparent;
-    border: 1px solid var(--gold);
-    border-radius: 6px;
-    transition: .25s;
-}
-
-.logout-btn:hover {
-    color: #111;
-    background: var(--gold);
-}
-
-.admin-container {
-    width: min(1100px, 90%);
-    margin: 55px auto;
-}
-
-.admin-welcome {
-    margin-bottom: 35px;
-}
-
-.admin-welcome h2 {
-    color: var(--gold-light);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 42px;
-    font-weight: 500;
-}
-
-.admin-welcome p {
-    color: var(--muted);
-}
-
-.admin-panel-card {
-    padding: 30px;
-    margin-bottom: 28px;
-    background: linear-gradient(145deg, #211f1a, #171613);
-    border: 1px solid rgba(201,169,110,.2);
-    border-radius: 14px;
-    box-shadow: 0 15px 40px rgba(0,0,0,.2);
-}
-
-.admin-section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 25px;
-    padding-bottom: 17px;
-    border-bottom: 1px solid rgba(201,169,110,.2);
-}
-
-.admin-section-heading h2 {
-    color: var(--gold-light);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 30px;
-    font-weight: 500;
-}
-
-.admin-section-icon {
-    color: var(--gold);
-    font-size: 25px;
-}
-
-.category-form {
-    display: flex;
-    gap: 12px;
-}
-
-.admin-page input,
-.admin-page textarea,
-.admin-page select {
-    width: 100%;
-    padding: 14px 16px;
-    color: var(--text);
-    background: #11100e;
-    border: 1px solid rgba(201,169,110,.25);
-    border-radius: 7px;
-    outline: none;
-}
-
-.admin-page input:focus,
-.admin-page textarea:focus,
-.admin-page select:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(201,169,110,.08);
-}
-
-.admin-page input::placeholder,
-.admin-page textarea::placeholder {
-    color: #817b70;
-}
-
-.category-form button {
-    min-width: 150px;
-    padding: 12px 20px;
-    color: #17130c;
-    background: var(--gold);
-    border: 0;
-    border-radius: 7px;
-    font-weight: 700;
-}
-
-.category-list-heading {
-    margin: 25px 0 12px;
-    color: var(--muted);
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-.category-admin-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 12px;
-}
-
-.category-admin-item {
-    padding: 14px;
-    background: #14130f;
-    border: 1px solid rgba(201,169,110,.18);
-    border-radius: 8px;
-}
-
-.admin-food-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.admin-form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.admin-food-form textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.admin-food-form input[type="file"] {
-    color: var(--muted);
-}
-
-.admin-primary-btn {
-    padding: 15px 22px;
-    color: #17130c;
-    background: linear-gradient(120deg, #e5cc9b, #c9a96e);
-    border: none;
-    border-radius: 7px;
-    font-weight: 700;
-    transition: .2s;
-}
-
-.admin-primary-btn:hover {
-    filter: brightness(1.1);
-    transform: translateY(-2px);
-}
-
-.admin-message {
-    margin-top: 15px;
-    color: var(--gold-light);
-    font-size: 13px;
-}
-
-.admin-food-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 18px;
-}
-
-.admin-food-list .food-card {
-    padding: 17px;
-    background: #14130f;
-    border: 1px solid rgba(201,169,110,.2);
-    border-radius: 10px;
-}
-
-.admin-food-list .food-image {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-    border-radius: 7px;
-    margin-bottom: 14px;
-}
-
-.admin-food-list .food-card h3 {
-    color: var(--gold-light);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 26px;
-}
-
-.admin-food-list .food-card p {
-    color: var(--muted);
-    margin: 5px 0;
-    overflow-wrap: anywhere;
-}
-
-.admin-edit-btn,
-.admin-delete-btn {
-    padding: 10px 17px;
-    margin: 12px 7px 0 0;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.admin-edit-btn {
-    color: #17130c;
-    background: var(--gold);
-    border: 1px solid var(--gold);
-}
-
-.admin-delete-btn {
-    color: #f0b0a8;
-    background: rgba(201,108,98,.1);
-    border: 1px solid rgba(201,108,98,.5);
-}
-
-.admin-footer {
-    padding: 25px;
-    text-align: center;
-    color: var(--muted);
-    border-top: 1px solid rgba(201,169,110,.2);
-}
-
-@media(max-width:700px) {
-    .admin-page .admin-header {
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
         padding: 25px 5%;
-        gap: 15px;
-        flex-wrap: wrap;
-    }
-
-    .admin-page .admin-header h1 {
-        font-size: 42px;
     }
 
     .admin-container {
         width: 92%;
-        margin: 30px auto;
+        margin-top: 30px;
     }
 
     .admin-panel-card {
         padding: 20px;
-    }
-
-    .admin-food-list,
-    .category-admin-list,
-    .admin-form-row {
-        grid-template-columns: 1fr;
     }
 
     .category-form {
@@ -833,99 +902,69 @@ body {
     .category-form button {
         width: 100%;
     }
-}
 
-/* LOGIN PAGE */
+    .category-admin-list {
+        grid-template-columns: 1fr;
+    }
 
-.login-page {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: radial-gradient(ellipse at top, #302719, #10100f 75%);
-}
+    .admin-food-form {
+        grid-template-columns: 1fr;
+    }
 
-.login-card {
-    width: min(430px, 100%);
-    padding: 40px;
-    text-align: center;
-    background: #1b1a18;
-    border: 1px solid rgba(201,169,110,.3);
-    border-radius: 16px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.4);
-}
+    .admin-food-form textarea,
+    .admin-primary-btn {
+        grid-column: auto;
+    }
 
-.login-logo {
-    color: var(--gold-light);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 65px;
-    letter-spacing: 7px;
-}
+    .admin-food-list {
+        grid-template-columns: 1fr;
+    }
 
-.login-title {
-    color: var(--gold-light);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 32px;
-}
-
-.login-subtitle {
-    color: var(--muted);
-    margin: 8px 0 25px;
-}
-
-.login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    text-align: left;
-}
-
-.login-form label {
-    display: block;
-    color: var(--gold-light);
-    font-size: 13px;
-    margin-bottom: 6px;
-}
-
-.password-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.password-wrapper input {
-    padding-right: 65px;
-}
-
-.toggle-password {
-    position: absolute;
-    right: 10px;
-    color: var(--gold);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-}
-
-.login-button {
-    padding: 14px;
-    color: #17130c;
-    background: var(--gold);
-    border: none;
-    border-radius: 7px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.login-footer {
-    margin-top: 25px;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-@media(max-width:500px) {
     .login-card {
-        padding: 30px 22px;
+        padding: 35px 23px;
+    }
+
+    .login-logo {
+        font-size: 57px;
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================
+   ŞƏKİLLƏR — TAM GÖRÜNÜŞ
+========================================= */
+
+/* Müştəri menyusu */
+.menu-grid .food-image {
+    width: 100%;
+    height: 245px;
+    object-fit: contain !important;
+    object-position: center;
+    display: block;
+    transform: none !important;
+}
+
+/* Şəklin hover zamanı böyüməsinin qarşısı */
+.menu-grid .food-card:hover .food-image {
+    transform: none !important;
+}
+
+/* Admin paneli */
+.admin-food-list .food-image {
+    width: 100%;
+    height: 190px;
+    object-fit: contain !important;
+    object-position: center;
+    display: block;
+    transform: none !important;
+}
