@@ -3,48 +3,88 @@
 <html lang="az">
 <head>
     <meta charset="UTF-8">
-
-    <!-- Saytın telefon ekranlarına uyğunlaşması -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Brauzerdə görünən sayt adı -->
-    <title>QR Menu - Restoran</title>
+    <meta name="theme-color" content="#11110f">
+    <meta name="description" content="ELIT Restaurant — Menyumuzu kəşf edin.">
 
-    <!-- CSS dizayn faylı -->
+    <title>ELIT Restaurant | Menu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
-
-    <!-- JavaScript faylı -->
     <script type="module" src="script.js"></script>
 </head>
 
 <body>
 
-    <!-- Restoranın başlıq hissəsi -->
     <header class="header">
-        <h1>Restoranımıza xoş gəlmisiniz!</h1>
-        <p>Dadlı yeməklərimizi kəşf edin</p>
+        <div class="header-overlay"></div>
+
+        <div class="brand">
+            <span class="brand-line"></span>
+            <p class="brand-subtitle">WELCOME TO</p>
+
+            <h1>ELIT</h1>
+
+            <span class="brand-description">
+                RESTAURANT
+            </span>
+
+            <span class="brand-line bottom-line"></span>
+        </div>
+
+        <p class="header-message">
+            Zövqünüzə uyğun dadlar, unudulmaz anlar.
+        </p>
+
+        <div class="scroll-indicator">
+            <span>MENYUNU KƏŞF EDİN</span>
+            <span class="scroll-arrow">↓</span>
+        </div>
     </header>
 
     <main class="container">
 
-        <!-- Kateqoriyalar -->
-        <nav class="categories" id="categories" aria-label="Menyu kateqoriyaları">
+        <section class="intro">
+            <span class="section-label">ELIT RESTAURANT</span>
+            <h2>Dadın fərqini hiss edin</h2>
+            <p>
+                Sizin üçün xüsusi hazırlanmış yeməklərimizi
+                kəşf edin və zövqünüzə uyğun seçim edin.
+            </p>
+        </section>
+
+        <nav
+            class="categories"
+            id="categories"
+            aria-label="Menyu kateqoriyaları">
         </nav>
 
-        <!-- Yeməklərin göstəriləcəyi bölmə -->
         <section class="menu-section">
-            <h2>Menyumuz</h2>
+
+            <div class="menu-heading">
+                <span class="section-label">OUR SELECTION</span>
+                <h2>Menyumuz</h2>
+                <span class="heading-decoration"></span>
+            </div>
 
             <div id="menu" class="menu-grid">
-                <!-- Yemək kartları JavaScript ilə yaradılacaq -->
+                <!-- Yeməklər script.js vasitəsilə yüklənəcək -->
             </div>
+
         </section>
 
     </main>
 
-    <!-- Səhifənin aşağı hissəsi -->
     <footer class="footer">
-        <p>© 2026 QR Menu</p>
+        <div class="footer-logo">ELIT</div>
+        <p>RESTAURANT</p>
+        <span class="footer-line"></span>
+        <small>© 2026 ELIT Restaurant. Bütün hüquqlar qorunur.</small>
     </footer>
 
 </body>
