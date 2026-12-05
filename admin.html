@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>QR Menu | Admin Panel</title>
+    <title>ELIT | Admin Panel</title>
 
     <link rel="stylesheet" href="style.css">
     <script type="module" src="admin.js"></script>
@@ -14,28 +14,38 @@
 <body>
 
     <header class="header">
-        <h1>QR MENU</h1>
+        <h1>ELIT</h1>
         <p>RESTAURANT MANAGEMENT</p>
 
-        <button
-            type="button"
-            id="logoutButton"
-            style="
-                margin-top: 22px;
-                padding: 11px 25px;
-                border: 1px solid #c9a96e;
-                border-radius: 8px;
-                background: transparent;
-                color: #e5cc9b;
-                cursor: pointer;
-            "
-        >
+        <button type="button" id="logoutButton">
             Hesabdan çıxış
         </button>
     </header>
 
     <main class="container">
 
+        <!-- Kateqoriyaların idarə olunması -->
+        <section class="menu-section">
+            <h2>Kateqoriyaların idarə olunması</h2>
+
+            <form id="categoryForm">
+                <input
+                    type="text"
+                    id="categoryName"
+                    placeholder="Yeni kateqoriyanın adı"
+                    required
+                    maxlength="50"
+                >
+
+                <button type="submit">
+                    Kateqoriya əlavə et
+                </button>
+            </form>
+
+            <div id="categoryList"></div>
+        </section>
+
+        <!-- Yeni yemək əlavə et -->
         <section class="menu-section">
 
             <h2>Yeni yemək əlavə et</h2>
@@ -63,12 +73,9 @@
                     required
                 >
 
-                <input
-                    type="text"
-                    id="category"
-                    placeholder="Kateqoriya"
-                    required
-                >
+                <select id="category" required>
+                    <option value="">Kateqoriya seç</option>
+                </select>
 
                 <label for="foodImage">
                     Yeməyin şəkli
@@ -90,6 +97,7 @@
 
         </section>
 
+        <!-- Mövcud yeməklər -->
         <section class="menu-section">
 
             <h2>Menyudakı yeməklər</h2>
