@@ -15,14 +15,19 @@ const translations = {
         error: "Menyu yüklənə bilmədi.",
         empty: "Bu kateqoriyada hələ yemək yoxdur.",
         menuTitle: "Menyumuz",
+        menuHeading: "MENYUNU KƏŞF EDİN",
+        footer: "Bütün hüquqlar qorunur",
         currency: "GEL"
     },
+
     ka: {
         all: "ყველა",
         loading: "მენიუ იტვირთება...",
         error: "მენიუს ჩატვირთვა ვერ მოხერხდა.",
         empty: "ამ კატეგორიაში კერძები ჯერ არ არის.",
         menuTitle: "ჩვენი მენიუ",
+        menuHeading: "აღმოაჩინეთ მენიუ",
+        footer: "ყველა უფლება დაცულია",
         currency: "GEL"
     }
 };
@@ -35,53 +40,70 @@ function getCategoryName(category) {
     if (currentLang === "ka") {
         return category.name_ka || getCategoryAz(category);
     }
+
     return getCategoryAz(category);
 }
 
 function getFoodName(food) {
     if (currentLang === "ka") {
-        return food.name_ka || food.name_az || food.name;
+        return food.name_ka || food.name_az || food.name || "";
     }
-    return food.name_az || food.name;
+
+    return food.name_az || food.name || "";
 }
 
 function getFoodDescription(food) {
     if (currentLang === "ka") {
-        return food.description_ka || food.description_az || food.description || "";
+        return food.description_ka ||
+            food.description_az ||
+            food.description ||
+            "";
     }
+
     return food.description_az || food.description || "";
 }
 
-// Dil düymələrini avtomatik yaradırıq
 function createLanguageButtons() {
+    if (document.getElementById("languageSwitcher")) return;
+
     const wrapper = document.createElement("div");
     wrapper.id = "languageSwitcher";
+
     wrapper.style.cssText = `
-        display:flex;
-        justify-content:center;
-        gap:10px;
-        margin:20px auto;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 1000;
     `;
 
     ["az", "ka"].forEach(lang => {
         const button = document.createElement("button");
+
         button.type = "button";
-        button.textContent = lang === "az" ? "🇦🇿 AZ" : "🇬🇪 KA";
+        button.textContent = lang === "az" ? "🇦🇿" : "🇬🇪";
         button.dataset.lang = lang;
+
         button.style.cssText = `
-            padding:10px 20px;
-            border:1px solid #c9a96e;
-            border-radius:8px;
-            background:${currentLang === lang ? "#c9a96e" : "#1b1a18"};
-            color:${currentLang === lang ? "#10100f" : "#e5cc9b"};
-            cursor:pointer;
-            font-weight:700;
+            padding: 6px 10px;
+            border: 1px solid #c9a96e;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 1;
+            background: #1b1a18;
+            color: #e5cc9b;
         `;
 
         button.addEventListener("click", () => {
             currentLang = lang;
+
             localStorage.setItem("elit-language", lang);
+
             selectedCategory = "Hamısı";
+
             updateLanguageButtons();
             displayCategories();
             displayFoods();
@@ -91,12 +113,15 @@ function createLanguageButtons() {
         wrapper.appendChild(button);
     });
 
-    categories.parentElement.insertBefore(wrapper, categories);
+    document.body.appendChild(wrapper);
+
+    updateLanguageButtons();
 }
 
 function updateLanguageButtons() {
     document.querySelectorAll("#languageSwitcher button").forEach(button => {
         const active = button.dataset.lang === currentLang;
+
         button.style.background = active ? "#c9a96e" : "#1b1a18";
         button.style.color = active ? "#10100f" : "#e5cc9b";
     });
@@ -104,10 +129,12 @@ function updateLanguageButtons() {
 
 function updateStaticTexts() {
     const heading = document.querySelector("main h2");
-    if (heading) heading.textContent = translations[currentLang].menuTitle;
+
+    if (heading) {
+        heading.textContent = translations[currentLang].menuTitle;
+    }
 }
 
-// Kateqoriyaları Supabase-dən yüklə
 async function loadCategories() {
     const { data, error } = await supabase
         .from("categories")
@@ -123,7 +150,6 @@ async function loadCategories() {
     return true;
 }
 
-// Yeməkləri Supabase-dən yüklə
 async function loadFoods() {
     menu.textContent = translations[currentLang].loading;
 
@@ -149,11 +175,11 @@ async function loadFoods() {
     updateStaticTexts();
 }
 
-// Kateqoriyaları göstər
 function displayCategories() {
     categories.innerHTML = "";
 
     const allButton = document.createElement("button");
+
     allButton.className = "category-btn";
     allButton.textContent = translations[currentLang].all;
 
@@ -190,7 +216,6 @@ function displayCategories() {
     });
 }
 
-// Yeməkləri göstər
 function displayFoods() {
     menu.innerHTML = "";
 
@@ -212,10 +237,12 @@ function displayFoods() {
 
         if (food.image_url) {
             const image = document.createElement("img");
+
             image.src = food.image_url;
             image.alt = getFoodName(food);
             image.className = "food-image";
             image.loading = "lazy";
+
             card.appendChild(image);
         }
 
