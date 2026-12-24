@@ -30,6 +30,38 @@ async function initializeAdmin() {
         return;
     }
 
+    // Gürcü dili üçün əlavə sahələr mövcud formaya avtomatik əlavə olunur.
+    function addKaField(reference, id, labelText, tagName = "input") {
+        let field = document.getElementById(id);
+        if (field) return field;
+
+        const label = document.createElement("label");
+        label.htmlFor = id;
+        label.textContent = labelText;
+
+        field = document.createElement(tagName);
+        field.id = id;
+        field.placeholder = labelText;
+        if (tagName === "input") field.type = "text";
+        if (reference.className) field.className = reference.className;
+
+        reference.insertAdjacentElement("afterend", label);
+        label.insertAdjacentElement("afterend", field);
+        return field;
+    }
+
+    const categoryNameKaInput = addKaField(
+        categoryNameInput, "categoryNameKa", "Kateqoriya adı (Gürcücə)"
+    );
+    const nameInput = document.getElementById("name");
+    const descriptionInput = document.getElementById("description");
+    const nameKaInput = addKaField(
+        nameInput, "nameKa", "Yeməyin adı (Gürcücə)"
+    );
+    const descriptionKaInput = addKaField(
+        descriptionInput, "descriptionKa", "Təsvir (Gürcücə)", "textarea"
+    );
+
     let editingFood = null;
 
     const submitButton = foodForm.querySelector(
@@ -60,11 +92,11 @@ async function initializeAdmin() {
 
         if (error) {
             console.error("Kateqoriya yükləmə xətası:", error);
-            message.textContent = "Kateqoriyalar yüklənmədi: " + error.message;
+            message.textContent =
+                "Kateqoriyalar yüklənmədi: " + error.message;
             return;
         }
 
-        // Yemək formundakı seçim siyahısı
         categorySelect.innerHTML = "";
 
         const defaultOption = document.createElement("option");
@@ -75,13 +107,12 @@ async function initializeAdmin() {
         (data || []).forEach(category => {
             const option = document.createElement("option");
             option.value = category.name;
-            option.textContent = category.name;
+            option.textContent = category.name + (category.name_ka ? " / " + category.name_ka : "");
             categorySelect.appendChild(option);
         });
 
         categorySelect.value = selectedValue;
 
-        // Admin panelində kateqoriyaları göstər
         categoryList.innerHTML = "";
 
         if (!data || data.length === 0) {
@@ -95,27 +126,33 @@ async function initializeAdmin() {
 
             const name = document.createElement("span");
             name.className = "category-admin-name";
-            name.textContent = category.name;
+            name.textContent = category.name + (category.name_ka ? " / " + category.name_ka : "");
 
-            // Düymələrin yerləşəcəyi hissə
             const actions = document.createElement("div");
             actions.className = "category-admin-actions";
 
-            // REDAKTƏ ET DÜYMƏSİ
+            actions.style.display = "flex";
+            actions.style.alignItems = "center";
+            actions.style.gap = "8px";
+            actions.style.flexShrink = "0";
+
+            // Kateqoriyanı redaktə et
             const editButton = document.createElement("button");
             editButton.type = "button";
             editButton.textContent = "Redaktə et";
             editButton.className = "admin-edit-btn";
+            editButton.style.margin = "0";
 
             editButton.addEventListener("click", () => {
                 editCategory(category);
             });
 
-            // SİL DÜYMƏSİ
+            // Kateqoriyanı sil
             const deleteButton = document.createElement("button");
             deleteButton.type = "button";
             deleteButton.textContent = "Sil";
             deleteButton.className = "admin-delete-btn";
+            deleteButton.style.margin = "0";
 
             deleteButton.addEventListener("click", () => {
                 deleteCategory(category);
@@ -132,6 +169,7 @@ async function initializeAdmin() {
         event.preventDefault();
 
         const name = categoryNameInput.value.trim();
+        const nameKa = categoryNameKaInput.value.trim();
 
         if (!name) {
             message.textContent = "Kateqoriya adını daxil et.";
@@ -149,7 +187,7 @@ async function initializeAdmin() {
         try {
             const { error } = await supabase
                 .from("categories")
-                .insert([{ name }]);
+                .insert([{ name, name_az: name, name_ka: nameKa || null }]);
 
             if (error) {
                 if (error.code === "23505") {
@@ -160,7 +198,6 @@ async function initializeAdmin() {
             }
 
             categoryForm.reset();
-
             await loadCategories();
 
             message.textContent = "Kateqoriya uğurla əlavə edildi!";
@@ -184,6 +221,12 @@ async function initializeAdmin() {
         if (newName === null) return;
 
         const trimmedName = newName.trim();
+        const newNameKa = prompt(
+            `"${category.name}" kateqoriyasının gürcücə adını daxil et:`,
+            category.name_ka || ""
+        );
+        if (newNameKa === null) return;
+        const trimmedNameKa = newNameKa.trim();
 
         if (!trimmedName) {
             message.textContent = "Kateqoriya adı boş ola bilməz.";
@@ -193,7 +236,7 @@ async function initializeAdmin() {
         if (trimmedName === category.name) return;
 
         const confirmed = confirm(
-            `"${category.name}" kateqoriyasının adı "${trimmedName}" olsun?\n\nBu kateqoriyadakı yeməklərin adı da yenilənəcək.`
+            `"${category.name}" kateqoriyasının adı "${trimmedName}" olsun?\n\nBu kateqoriyadakı yeməklərin kateqoriya adı da yenilənəcək.`
         );
 
         if (!confirmed) return;
@@ -214,38 +257,56 @@ async function initializeAdmin() {
                 throw new Error("Bu adda kateqoriya artıq mövcuddur.");
             }
 
-            // Əvvəlcə yeməklərin kateqoriyasını yenilə
+            // Kateqoriyanın adını dəyiş və yenilənmiş sətri geri al
+            const { data: updatedCategory, error: categoryError } =
+                await supabase
+                    .from("categories")
+                    .update({
+                        name: trimmedName,
+                        name_az: trimmedName,
+                        name_ka: trimmedNameKa || null
+                    })
+                    .eq("id", category.id)
+                    .select("id, name")
+                    .maybeSingle();
+
+            if (categoryError) throw categoryError;
+
+            // Heç bir sətir yenilənməyibsə, səbəbi göstər
+            if (!updatedCategory) {
+                throw new Error(
+                    "Kateqoriya dəyişmədi. Supabase UPDATE icazəsini və kateqoriyanın ID-sini yoxlamaq lazımdır."
+                );
+            }
+
+            // Həmin kateqoriyaya aid yeməkləri yenilə
             const { error: foodError } = await supabase
                 .from("foods")
                 .update({ category: trimmedName })
                 .eq("category", category.name);
 
-            if (foodError) throw foodError;
-
-            // Sonra kateqoriyanın adını yenilə
-            const { error: categoryError } = await supabase
-                .from("categories")
-                .update({ name: trimmedName })
-                .eq("id", category.id);
-
-            if (categoryError) {
-                // Kateqoriya yenilənməsə, yeməklərin adını geri qaytar
+            if (foodError) {
+                // Yeməklər yenilənməsə, kateqoriyanın əvvəlki adını qaytar
                 const { error: rollbackError } = await supabase
-                    .from("foods")
-                    .update({ category: category.name })
-                    .eq("category", trimmedName);
+                    .from("categories")
+                    .update({ name: category.name })
+                    .eq("id", category.id);
 
                 if (rollbackError) {
-                    console.error("Geri qaytarma xətası:", rollbackError);
+                    console.error(
+                        "Kateqoriyanı geri qaytarma xətası:",
+                        rollbackError
+                    );
                 }
 
-                throw categoryError;
+                throw foodError;
             }
 
             await loadCategories();
             await loadFoods();
 
-            message.textContent = "Kateqoriya adı uğurla dəyişdirildi!";
+            message.textContent =
+                "Kateqoriya adı uğurla dəyişdirildi!";
 
         } catch (error) {
             console.error("Kateqoriya redaktə xətası:", error);
@@ -264,7 +325,6 @@ async function initializeAdmin() {
         message.textContent = "Kateqoriya silinir...";
 
         try {
-            // Əvvəlcə yeməklərin kateqoriyasını boşalt
             const { error: foodError } = await supabase
                 .from("foods")
                 .update({ category: "" })
@@ -272,7 +332,6 @@ async function initializeAdmin() {
 
             if (foodError) throw foodError;
 
-            // Sonra kateqoriyanı sil
             const { error: categoryError } = await supabase
                 .from("categories")
                 .delete()
@@ -325,7 +384,9 @@ async function initializeAdmin() {
         ];
 
         if (!allowedTypes.includes(imageFile.type)) {
-            throw new Error("Yalnız JPG, PNG və WEBP şəkilləri qəbul olunur.");
+            throw new Error(
+                "Yalnız JPG, PNG və WEBP şəkilləri qəbul olunur."
+            );
         }
 
         if (imageFile.size > 5 * 1024 * 1024) {
@@ -385,10 +446,11 @@ async function initializeAdmin() {
             }
 
             const name = document.createElement("h3");
-            name.textContent = food.name;
+            name.textContent = food.name + (food.name_ka ? " / " + food.name_ka : "");
 
             const description = document.createElement("p");
-            description.textContent = food.description || "";
+            description.textContent = (food.description || "") +
+                (food.description_ka ? " / " + food.description_ka : "");
 
             const price = document.createElement("p");
             price.textContent = food.price + " GEL";
@@ -433,9 +495,11 @@ async function initializeAdmin() {
 
         await loadCategories(food.category || "");
 
-        document.getElementById("name").value = food.name;
+        document.getElementById("name").value = food.name_az || food.name || "";
+        nameKaInput.value = food.name_ka || "";
         document.getElementById("description").value =
-            food.description || "";
+            food.description_az || food.description || "";
+        descriptionKaInput.value = food.description_ka || "";
         document.getElementById("price").value = food.price;
         document.getElementById("category").value = food.category || "";
         document.getElementById("foodImage").value = "";
@@ -474,13 +538,26 @@ async function initializeAdmin() {
 
         try {
             const name = document.getElementById("name").value.trim();
+            const nameKa = nameKaInput.value.trim();
+
             const description =
                 document.getElementById("description").value.trim();
-            const price = Number(document.getElementById("price").value);
-            const category = categorySelect.value;
-            const imageFile = document.getElementById("foodImage").files[0];
+            const descriptionKa = descriptionKaInput.value.trim();
 
-            if (!name || !category || !Number.isFinite(price) || price <= 0) {
+            const price = Number(
+                document.getElementById("price").value
+            );
+
+            const category = categorySelect.value;
+            const imageFile =
+                document.getElementById("foodImage").files[0];
+
+            if (
+                !name ||
+                !category ||
+                !Number.isFinite(price) ||
+                price <= 0
+            ) {
                 throw new Error("Məlumatları düzgün daxil et.");
             }
 
@@ -496,7 +573,11 @@ async function initializeAdmin() {
 
             const foodData = {
                 name,
+                name_az: name,
+                name_ka: nameKa || null,
                 description,
+                description_az: description,
+                description_ka: descriptionKa || null,
                 price,
                 category,
                 image_url: imageUrl
@@ -543,7 +624,9 @@ async function initializeAdmin() {
 
     // 15. Yeməyi sil
     async function deleteFood(id) {
-        const confirmed = confirm("Bu yeməyi silmək istəyirsən?");
+        const confirmed = confirm(
+            "Bu yeməyi silmək istəyirsən?"
+        );
 
         if (!confirmed) return;
 
@@ -553,7 +636,8 @@ async function initializeAdmin() {
             .eq("id", id);
 
         if (error) {
-            message.textContent = "Silinmə xətası: " + error.message;
+            message.textContent =
+                "Silinmə xətası: " + error.message;
             return;
         }
 
